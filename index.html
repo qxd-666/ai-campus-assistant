@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习伴侣 · AI 校园学习助手</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/><path d="M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 6.5h8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 18h2"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/><path d="m5 2 .6 1.4L7 4l-1.4.6L5 6l-.6-1.4L3 4l1.4-.6z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-9 18-2.5-7.5L2 11z"/><path d="m9.5 13.5 4-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13 13 20a2 2 0 0 1-2.8 0L4 13.8V4h9.8L20 10.2a2 2 0 0 1 0 2.8z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 1.9h5.2c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 10 4.1-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg><use href="#i-sparkles"/></svg></div>
+      <div class="brand-text"><strong>学习伴侣</strong><span>AI Campus Assistant</span></div>
+      <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="关闭菜单"><svg><use href="#i-close"/></svg></button>
+    </div>
+
+    <nav class="nav" aria-label="主导航">
+      <div class="nav-group-label">工作台</div>
+      <button class="nav-item active" data-page="dashboard"><svg><use href="#i-home"/></svg><span>首页概览</span></button>
+      <button class="nav-item" data-page="chat"><svg><use href="#i-chat"/></svg><span>智能问答</span><em class="nav-dot"></em></button>
+      <button class="nav-item" data-page="library"><svg><use href="#i-book"/></svg><span>学习资料</span></button>
+      <div class="nav-group-label">AI 工具</div>
+      <button class="nav-item" data-page="planner"><svg><use href="#i-calendar"/></svg><span>学习计划</span></button>
+      <button class="nav-item" data-page="prompts"><svg><use href="#i-sparkles"/></svg><span>提示词工坊</span></button>
+      <div class="nav-group-label">其他</div>
+      <button class="nav-item" data-page="about"><svg><use href="#i-info"/></svg><span>关于项目</span></button>
+    </nav>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-icon"><svg><use href="#i-shield"/></svg></div>
+      <strong>学术诚信提醒</strong>
+      <p>AI 是协作者，不是替身。请如实记录辅助过程。</p>
+      <button class="text-btn" data-page="about">查看使用规范 <svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="sidebar-footer">v1.0 · 课程设计原型</div>
+  </aside>
+
+  <div class="sidebar-mask" id="sidebarMask"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单"><svg><use href="#i-menu"/></svg></button>
+      <div class="topbar-title"><span id="pageKicker">工作台</span><h1 id="pageTitle">首页概览</h1></div>
+      <div class="topbar-actions">
+        <div class="status-pill"><span class="status-dot"></span>本地知识库已就绪</div>
+        <div class="avatar" title="演示用户">学</div>
+      </div>
+    </header>
+
+    <div class="page-container">
+
+      <!-- 首页 -->
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><svg><use href="#i-sparkles"/></svg> AI + 校园学习场景</div>
+            <h2>你好，同学。<br><span>今天想解决什么问题？</span></h2>
+            <p>把课程资料、常见问题和 AI 提示词工具放在一起。问一个问题，生成一份计划，写好一条提示词——都在这一页完成。</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-page="chat">开始智能问答 <svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn-ghost" data-page="prompts">打开提示词工坊</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
+            <div class="core"><svg><use href="#i-sparkles"/></svg></div>
+            <div class="float-chip chip-a">知识检索</div>
+            <div class="float-chip chip-b">意图识别</div>
+            <div class="float-chip chip-c">计划生成</div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-icon blue"><svg><use href="#i-book"/></svg></div><div><span>知识条目</span><strong id="statKnowledge">12</strong><em>覆盖校园高频场景</em></div></div>
+          <div class="stat-card"><div class="stat-icon violet"><svg><use href="#i-layers"/></svg></div><div><span>学习资料</span><strong id="statResources">12</strong><em>课程 / 考试 / AI 工具</em></div></div>
+          <div class="stat-card"><div class="stat-icon amber"><svg><use href="#i-sparkles"/></svg></div><div><span>提示词模板</span><strong id="statTemplates">6</strong><em>开箱即用</em></div></div>
+          <div class="stat-card"><div class="stat-icon green"><svg><use href="#i-target"/></svg></div><div><span>本轮对话</span><strong id="statTurns">0</strong><em>当前会话轮次</em></div></div>
+        </div>
+
+        <div class="section-head"><div><h3>快速开始</h3><p>点一下就能发起的常用问题</p></div><button class="text-btn" data-page="chat">进入问答 <svg><use href="#i-arrow"/></svg></button></div>
+        <div class="quick-grid" id="quickGrid"></div>
+
+        <div class="section-head"><div><h3>核心功能</h3><p>围绕课程设计场景设计的一组轻量工具</p></div></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-page="chat"><span class="feature-icon blue"><svg><use href="#i-chat"/></svg></span><strong>智能问答</strong><p>从本地知识库检索相关内容，结合意图识别给出结构化回答，并标注信息来源。</p><span class="feature-link">去体验 <svg><use href="#i-arrow"/></svg></span></button>
+          <button class="feature-card" data-page="library"><span class="feature-icon violet"><svg><use href="#i-book"/></svg></span><strong>学习资料库</strong><p>按分类浏览、关键词搜索课程资料与复习材料，快速定位需要的文档。</p><span class="feature-link">去浏览 <svg><use href="#i-arrow"/></svg></span></button>
+          <button class="feature-card" data-page="planner"><span class="feature-icon amber"><svg><use href="#i-calendar"/></svg></span><strong>学习计划生成</strong><p>输入科目、天数与每日时长，自动拆分为分阶段周计划和每日任务。</p><span class="feature-link">去生成 <svg><use href="#i-arrow"/></svg></span></button>
+          <button class="feature-card" data-page="prompts"><span class="feature-icon green"><svg><use href="#i-sparkles"/></svg></span><strong>提示词工坊</strong><p>选择场景、填入变量，生成结构完整的提示词，并留存本轮使用记录。</p><span class="feature-link">去编写 <svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </section>
+
+      <!-- 智能问答 -->
+      <section class="page" id="page-chat">
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <div class="chat-head">
+              <div class="chat-bot-icon"><svg><use href="#i-sparkles"/></svg></div>
+              <div><strong>学习伴侣</strong><span>基于本地知识库 · 回答仅供参考，请以官方通知为准</span></div>
+              <button class="icon-btn" id="clearChat" title="清空对话"><svg><use href="#i-refresh"/></svg></button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-quick" id="chatQuick"></div>
+            <form class="chat-input-wrap" id="chatForm">
+              <input type="text" id="chatInput" placeholder="输入你的问题，例如：课程设计报告怎么写？" autocomplete="off">
+              <button class="send-btn" type="submit" aria-label="发送"><svg><use href="#i-send"/></svg></button>
+            </form>
+          </div>
+          <aside class="chat-side">
+            <div class="side-card">
+              <div class="side-card-head"><svg><use href="#i-light"/></svg><strong>提问小技巧</strong></div>
+              <ul class="tips-list">
+                <li>一次只问一个明确问题</li>
+                <li>补充背景：课程、场景、你的目标</li>
+                <li>报错类问题请贴完整信息</li>
+                <li>涉及校规请以官方通知为准</li>
+              </ul>
+            </div>
+            <div class="side-card">
+              <div class="side-card-head"><svg><use href="#i-layers"/></svg><strong>本轮检索来源</strong></div>
+              <div id="sourceList" class="source-list"><p class="muted">提出问题后，这里会显示回答所依据的知识条目。</p></div>
+            </div>
+            <div class="side-card accent-card">
+              <div class="side-card-head"><svg><use href="#i-shield"/></svg><strong>使用边界</strong></div>
+              <p>本助手不替代教师、教务处或图书馆的正式答复，也不生成可直接提交的作业答案。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 学习资料 -->
+      <section class="page" id="page-library">
+        <div class="toolbar">
+          <div class="search-box"><svg><use href="#i-search"/></svg><input type="text" id="resourceSearch" placeholder="搜索资料标题、标签或简介"></div>
+          <div class="filter-chips" id="resourceFilters"></div>
+        </div>
+        <div class="resource-grid" id="resourceGrid"></div>
+        <div class="empty-state" id="resourceEmpty" hidden><svg><use href="#i-search"/></svg><strong>没有找到匹配的资料</strong><p>换个关键词或分类试试</p></div>
+      </section>
+
+      <!-- 学习计划 -->
+      <section class="page" id="page-planner">
+        <div class="planner-layout">
+          <form class="panel form-panel" id="planForm">
+            <div class="panel-head"><span class="feature-icon amber"><svg><use href="#i-calendar"/></svg></span><div><strong>生成学习计划</strong><p>填写基本信息，自动拆分阶段任务</p></div></div>
+            <label>考试科目 <span class="hint">用顿号或逗号分隔</span><input type="text" id="planSubjects" value="高等数学、线性代数、大学英语" required></label>
+            <div class="form-row">
+              <label>距离考试（天）<input type="number" id="planDays" value="21" min="3" max="180" required></label>
+              <label>每日可学（小时）<input type="number" id="planHours" value="3" min="1" max="12" required></label>
+            </div>
+            <label>优先科目 <input type="text" id="planPriority" placeholder="如：高等数学（留空则均衡安排）"></label>
+            <label>补充要求 <textarea id="planNote" rows="3" placeholder="如：周末时间少、想每天留出运动时间"></textarea></label>
+            <button class="btn btn-primary full" type="submit"><svg><use href="#i-sparkles"/></svg>生成周计划</button>
+            <p class="form-note">计划由本地规则算法生成，可按需手动调整。</p>
+          </form>
+          <div class="panel result-panel" id="planResult">
+            <div class="result-placeholder"><svg><use href="#i-target"/></svg><strong>还没有生成计划</strong><p>填写左侧信息，点击「生成周计划」查看结果</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 提示词工坊 -->
+      <section class="page" id="page-prompts">
+        <div class="prompt-layout">
+          <div class="panel prompt-panel">
+            <div class="panel-head"><span class="feature-icon green"><svg><use href="#i-sparkles"/></svg></span><div><strong>提示词工坊</strong><p>选模板 · 填变量 · 一键复制</p></div></div>
+            <div class="template-list" id="templateList"></div>
+            <div class="prompt-fields" id="promptFields"></div>
+            <button class="btn btn-primary full" id="generatePrompt"><svg><use href="#i-sparkles"/></svg>生成提示词</button>
+          </div>
+          <div class="panel output-panel">
+            <div class="output-head"><strong>生成结果</strong><div><button class="btn btn-small" id="copyPrompt"><svg><use href="#i-copy"/></svg>复制</button><button class="btn btn-small ghost" id="savePrompt">记入本轮记录</button></div></div>
+            <pre id="promptOutput">选择左侧模板并填写信息，然后点击「生成提示词」。</pre>
+            <div class="history-head"><strong>本轮提示词记录</strong><span id="promptCount">0 条</span></div>
+            <div class="prompt-history" id="promptHistory"><p class="muted">还没有记录。生成的提示词可在这里留档。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 关于 -->
+      <section class="page" id="page-about">
+        <div class="about-grid">
+          <div class="panel about-main">
+            <div class="eyebrow"><svg><use href="#i-info"/></svg> 项目说明</div>
+            <h2>学习伴侣 · AI 校园学习助手</h2>
+            <p>本网站是《人工智能导论》课程设计的配套原型，围绕「AI + 校园学习」场景，演示如何借助 AI 工具完成需求分析、功能设计、提示词工程与原型实现。所有功能均在浏览器本地运行，无需后端服务或 API Key。</p>
+            <h3>功能设计</h3>
+            <div class="about-features">
+              <div><span class="feature-icon blue"><svg><use href="#i-chat"/></svg></span><strong>智能问答</strong><p>基于关键词加权匹配的本地知识检索，返回带来源标注的结构化回答。</p></div>
+              <div><span class="feature-icon violet"><svg><use href="#i-book"/></svg></span><strong>资料检索</strong><p>按分类与关键词过滤学习资源，模拟真实应用的资料聚合场景。</p></div>
+              <div><span class="feature-icon amber"><svg><use href="#i-calendar"/></svg></span><strong>计划生成</strong><p>用规则算法把长期目标拆成阶段任务与每日安排。</p></div>
+              <div><span class="feature-icon green"><svg><use href="#i-sparkles"/></svg></span><strong>提示词工坊</strong><p>把提示词四要素固化为模板，支持变量填充与过程留档。</p></div>
+            </div>
+            <h3>技术选型</h3>
+            <p>原生 HTML + CSS + JavaScript，无第三方依赖；数据以 JavaScript 对象形式内置，便于离线演示与代码审查。这种选型的优势是部署简单、加载快、无隐私外发风险；局限是知识库固定、不具备大模型的开放生成能力。</p>
+          </div>
+          <aside class="panel about-side">
+            <div class="side-card-head"><svg><use href="#i-shield"/></svg><strong>AI 工具使用声明（示例）</strong></div>
+            <p>本原型在需求分析、页面结构设计与提示词模板编写环节使用 DeepSeek、通义千问辅助完成；关键提示词见「提示词工坊」及报告附录。选题设计、过程记录、测试结果分析与总结由本人独立完成。</p>
+            <div class="divider"></div>
+            <div class="side-card-head"><svg><use href="#i-info"/></svg><strong>说明</strong></div>
+            <p>页面中的校规、时间、政策类内容均为示例，具体信息请以所在学校官方发布为准。本报告与原型仅供课程学习交流使用。</p>
+            <a class="btn btn-ghost full" href="./README.md" target="_blank">查看项目说明 <svg><use href="#i-arrow"/></svg></a>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"><svg><use href="#i-check"/></svg><span id="toastText">已复制</span></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
